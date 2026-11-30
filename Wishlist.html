@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chloe's Wish List</title>
+<!--
+  HOW TO EDIT: Press Ctrl/Cmd+F and search for "[" to find every placeholder.
+  - Replace [INSERT_PRODUCT_URL] with the store link (keep the quotes).
+  - Replace each placehold.co image URL with the real product image address
+    (right-click the product photo > "Copy image address").
+  ADD A NEW ITEM: copy this block into any section's <div class="grid"> and fill it in:
+    <article class="card">
+      <a class="img" href="PRODUCT_URL"><img src="IMAGE_URL" alt="Item photo"></a>
+      <h3>Brand – Item Name</h3>
+      <p class="comment">optional small note (color, version, etc.)</p>
+      <p class="meta">$00.00 • Available at Store</p>
+      <a class="shop" href="PRODUCT_URL">Shop Here →</a>
+    </article>
+  (Clothing cards can also add a <div class="tags"> with Size / Color / Fit Note.)
+  Remember to update "Last Updated" at the bottom each time.
+  HOW TO EXPORT: Open in Chrome/Safari > Print > Save as PDF.
+    Turn ON "Background graphics". Margins: Default. Scale: 100%.
+    Chrome keeps all links (images, buttons, table of contents) clickable.
+-->
+<style>
+  :root{
+    /* COLOR SCHEME - black & white. Change these values to re-theme. */
+    --ink:#111111; --muted:#6a6a6a; --line:#d9d9d9; --soft:#f6f6f6; --paper:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+    line-height:1.45;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:28px 20px 48px}
+  a{color:inherit}
+  .serif,h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+
+  /* ---------- Header ---------- */
+  header.hero{text-align:center;padding:34px 0 26px;border-top:4px solid var(--ink);border-bottom:1px solid var(--ink)}
+  .hero .eyebrow{letter-spacing:.4em;text-transform:uppercase;font-size:11px;color:var(--muted)}
+  .hero h1{margin:10px 0 8px;font-size:clamp(32px,6vw,48px);letter-spacing:.02em}
+  .hero p{margin:0 auto;max-width:560px;font-size:14px;color:var(--muted)}
+
+  /* ---------- Table of contents ---------- */
+  nav.toc{margin:0}
+  nav.toc h2{display:none}
+  .toc-grid{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
+  .toc-grid a{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    min-height:52px;padding:10px 6px;text-decoration:none;
+    text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:600;
+    border-left:1px solid var(--line);
+  }
+  .toc-grid a:first-child{border-left:0}
+
+  /* ---------- Sizing sheet ---------- */
+  .sizing{margin-top:26px;border:1px solid var(--ink);padding:18px 20px}
+  .sizing h2{margin:0 0 12px;font-size:20px}
+  .sizing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 18px}
+  .sizing-grid div{font-size:14px}
+  .sizing-grid b{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:2px}
+  .sizing-grid .wide{grid-column:span 3}
+
+  /* ---------- Sections ---------- */
+  section{margin-top:42px;scroll-margin-top:12px}
+  .section-head{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+    border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:18px;
+    break-after:avoid;page-break-after:avoid;
+  }
+  .section-head h2{margin:0;font-size:28px;letter-spacing:.01em}
+  .section-head .sub{font-size:12.5px;color:var(--muted);margin:2px 0 0}
+  .to-top{
+    font-size:11px;font-weight:600;text-decoration:none;color:var(--muted);
+    letter-spacing:.12em;text-transform:uppercase;
+    padding:10px 0 10px 12px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;
+  }
+
+  /* ---------- Cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{
+    position:relative;background:var(--paper);border:1px solid var(--line);
+    padding:12px;display:flex;flex-direction:column;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .card .img{display:block;overflow:hidden;aspect-ratio:1/1;background:var(--soft);margin-bottom:12px}
+  .card .img img{display:block;width:100%;height:100%;object-fit:cover}
+  .card h3{margin:0 0 4px;font-size:14px;font-weight:600;line-height:1.3}
+  .meta{margin:0 0 10px;font-size:12.5px;color:var(--muted)}
+  .comment{margin:0 0 8px;font-size:12.5px;font-style:italic;color:var(--ink);border-left:2px solid var(--ink);padding-left:8px}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 12px}
+  .tags span{font-size:11.5px;border:1px solid var(--line);padding:3px 7px}
+  .tags span b{font-weight:700}
+  .shop{
+    margin-top:auto;display:flex;align-items:center;justify-content:center;
+    min-height:48px;text-decoration:none;font-weight:600;font-size:12px;
+    letter-spacing:.14em;text-transform:uppercase;
+    color:#fff;background:var(--ink);border:1px solid var(--ink);
+  }
+  .shop.alt{margin-top:auto}
+  .shop.alt + .shop.alt{margin-top:6px;background:var(--paper);color:var(--ink)}
+  .pick{
+    align-self:flex-start;margin-bottom:10px;border:1px solid var(--ink);
+    font-weight:700;font-size:10.5px;letter-spacing:.14em;padding:3px 9px;
+  }
+  .rank::before{
+    content:attr(data-rank);position:absolute;z-index:2;top:12px;left:12px;
+    width:30px;height:30px;background:var(--ink);color:#fff;
+    font-family:Georgia,serif;font-size:16px;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  /* ---------- Gift cards ---------- */
+  .gift-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .gift{border:1px solid var(--ink);padding:22px 10px;text-align:center;break-inside:avoid;page-break-inside:avoid}
+  .gift h3{margin:0 0 4px;font-size:14px;font-weight:600}
+  .gift p{margin:0;font-size:12.5px;color:var(--muted)}
+
+  /* ---------- Notes ---------- */
+  .family{margin-top:42px;background:var(--soft);border-top:3px solid var(--ink);padding:20px 22px;break-inside:avoid;page-break-inside:avoid}
+  .family h2{margin:0 0 12px;font-size:20px}
+  .family dl{margin:0;display:grid;grid-template-columns:1fr;gap:10px;font-size:14px}
+  .family dt{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .family dd{margin:0}
+  .thanks{text-align:center;margin:30px 0 0;font-family:Georgia,serif;font-style:italic;font-size:16px;color:var(--muted)}
+
+  /* ---------- Mobile / iMessage viewer ---------- */
+  @media (max-width:720px){
+    .toc-grid{grid-template-columns:repeat(2,1fr)}
+    .toc-grid a{border-top:1px solid var(--line)}
+    .toc-grid a:nth-child(odd){border-left:0}
+    .sizing-grid{grid-template-columns:1fr 1fr}
+    .sizing-grid .wide{grid-column:span 2}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .gift-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:440px){ .grid{grid-template-columns:1fr} }
+
+  /* ---------- Print ---------- */
+  @page{size:Letter;margin:0.5in}
+  @media print{
+    .wrap{max-width:none;padding:0}
+    .toc-grid{grid-template-columns:repeat(5,1fr)}
+    .toc-grid a{border-top:0}
+    .toc-grid a:nth-child(odd){border-left:1px solid var(--line)}
+    .toc-grid a:first-child{border-left:0}
+    .sizing-grid{grid-template-columns:repeat(3,1fr)}
+    .sizing-grid .wide{grid-column:span 3}
+    .grid{grid-template-columns:repeat(3,1fr)}
+    .gift-grid{grid-template-columns:repeat(4,1fr)}
+    .card,.gift,.family,.sizing,.section-head{break-inside:avoid;page-break-inside:avoid}
+    section{margin-top:26px}
+    .card h3{font-size:13px}
+    .meta,.comment{font-size:11.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+
+  <!-- ===================== PAGE 1 ===================== -->
+  <header class="hero">
+    <h1>Chloe's Wish List</h1>
+  </header>
+
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Jump to a section</h2>
+    <div class="toc-grid">
+      <a href="#top-picks">Top 5 Most Wanted</a>
+      <a href="#clothing">Clothing &amp; Hoodies</a>
+      <a href="#fragrance">Fragrance</a>
+      <a href="#skincare">Skincare &amp; Beauty Tech</a>
+      <a href="#home">Home &amp; Everyday</a>
+    </div>
+  </nav>
+
+  <aside class="sizing" aria-label="My sizing and preferences">
+    <h2>My Sizing &amp; Preferences Cheat Sheet</h2>
+    <div class="sizing-grid">
+      <div><b>Tops / Sweaters</b>Small/ Medium / Large</div>
+      <div><b>Bottoms / Pants</b>Large or 12</div>
+      <div><b>Shoes</b>9 women's / 7.5 men's</div>
+      <div><b>Jewelry Metal</b>Gold</div>
+      <div class="wide"><b>Favorite Colors</b>Black</div>
+      <div class="wide"><b>Favorite Scents / Flavors</b>Sweet scents like vanilla or caramel, plus more grown-up scents</div>
+    </div>
+  </aside>
+
+  <section id="top-picks">
+    <div class="section-head">
+      <div>
+        <h2>Top 5 Most Wanted</h2>
+      </div>
+      <a class="to-top" href="#top">↑ Back to top</a>
+    </div>
+    <div class="grid">
+
+      <article class="card rank" data-rank="1">
+        <a class="img" href="https://eadem.co/products/le-chouchou"><img src="images/eadem.png" alt="Le Chouchou photo"></a>
+        <h3>EADEM – Le Chouchou</h3>
+        <p class="comment">Butter Mochi</p>
+        <p class="meta">$24.00 • Available at EADEM</p>
+        <a class="shop" href="https://eadem.co/products/le-chouchou">Shop Here →</a>
+      </article>
+
+      <article class="card rank" data-rank="2">
+        <a class="img" href="https://www.amazon.com/dp/B0H5VYHB44"><img src="images/ladyspotShaver.png" alt="Electric Shaver photo"></a>
+        <h3>LADYSPOT – Electric Shaver</h3>
+        <p class="meta">$28.09 (sale; regularly $39.99) • Available at Amazon</p>
+        <a class="shop" href="https://www.amazon.com/dp/B0H5VYHB44">Shop Here →</a>
+      </article>
+
+      <article class="card rank" data-rank="3">
+        <a class="img" href="https://www.thehydrojug.com/products/spice-32oz-traveler"><img src="images/hydrojug.png" alt="Spice 32oz Traveler photo"></a>
+        <h3>HydroJug – Spice 32oz Traveler</h3>
+        <p class="meta">$32.00 (sale; regularly $39.99) • Available at HydroJug</p>
+        <a class="shop" href="https://www.thehydrojug.com/products/spice-32oz-traveler">Shop Here →</a>
+      </article>
+
+      <article class="card rank" data-rank="4">
+        <a class="img" href="https://www.amazon.com/dp/B0H4RTZZ2S"><img src="images/sharkDepuffiFacialpro.png" alt="FacialPro Glow + DePuffi 2-in-1 Facial photo"></a>
+        <h3>Shark – FacialPro Glow + DePuffi 2-in-1 Facial</h3>
+        <p class="meta">$299.00 (sale; regularly $399.99) • Available at Amazon</p>
+        <a class="shop" href="https://www.amazon.com/dp/B0H4RTZZ2S">Shop Here →</a>
+      </article>
+
+      <article class="card rank" data-rank="5">
+        <a class="img" href="https://artificialfever.com/products/artificial-intelligence-1?variant=47758291763368"><img src="images/aiHoodie.png" alt=""ARTIFICIAL INTELLIGENCE" Hoodie photo"></a>
+        <h3>Artificial Fever – "ARTIFICIAL INTELLIGENCE" Hoodie</h3>
+        <p class="meta">$80.00 (sale; regularly $100) • Available at Artificial Fever</p>
+        <div class="tags">
+          <span><b>Size:</b> Medium / Large</span>
+          <span><b>Color/Style:</b> [Color]</span>
+          <span><b>Fit Note:</b> [e.g., True to size / Size up for oversized fit]</span>
+        </div>
+        <a class="shop" href="https://artificialfever.com/products/artificial-intelligence-1?variant=47758291763368">Shop Here →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="clothing">
+    <div class="section-head">
+      <div>
+        <h2>Clothing &amp; Hoodies</h2>
+      </div>
+      <a class="to-top" href="#top">↑ Back to top</a>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <a class="img" href="https://www.aloyoga.com/products/u3031rg-accolade-crew-neck-pullover-espresso?variant=43766268559540"><img src="images/aloCrewneck.png" alt="Accolade Crew Neck Pullover photo"></a>
+        <h3>Alo Yoga – Accolade Crew Neck Pullover</h3>
+        <p class="comment">I literally love all of these colors</p>
+        <p class="meta">$96.00 • Available at Alo Yoga</p>
+        <div class="tags">
+          <span><b>Size:</b> Medium / Large</span>
+          <span><b>Color/Style:</b> Any color – I love all of them</span>
+          <span><b>Fit Note:</b> [e.g., True to size / Size up for oversized fit]</span>
+        </div>
+        <a class="shop" href="https://www.aloyoga.com/products/u3031rg-accolade-crew-neck-pullover-espresso?variant=43766268559540">Shop Here →</a>
+      </article>
+
+      <article class="card">
+        <a class="img" href="https://www.aloyoga.com/products/u5012rg-accolade-straight-leg-sweatpant-navy?variant=50661921456487"><img src="images/aloSweatpants.png" alt="Accolade Straight Leg Sweatpant photo"></a>
+        <h3>Alo Yoga – Accolade Straight Leg Sweatpant</h3>
+        <p class="comment">I literally love all of these colors</p>
+        <p class="meta">$96.00 • Available at Alo Yoga</p>
+        <div class="tags">
+          <span><b>Size:</b> Large / 12</span>
+          <span><b>Color/Style:</b> Any color – I love all of them</span>
+          <span><b>Fit Note:</b> [e.g., True to size / Size up for oversized fit]</span>
+        </div>
+        <a class="shop" href="https://www.aloyoga.com/products/u5012rg-accolade-straight-leg-sweatpant-navy?variant=50661921456487">Shop Here →</a>
+      </article>
+
+      <article class="card">
+        <a class="img" href="https://scuffers.com/products/raw-blue-hoodie?variant=53880661442888"><img src="images/scuffersHoodie.png" alt="Raw Hoodie photo"></a>
+        <h3>Scuffers – Raw Hoodie</h3>
+        <p class="comment">Any color except the polka dots</p>
+        <p class="meta">€68.00 (site lists euros) • Available at Scuffers</p>
+        <div class="tags">
+          <span><b>Size:</b> Medium / Large</span>
+          <span><b>Color/Style:</b> Any color except the polka dots</span>
+          <span><b>Fit Note:</b> [e.g., True to size / Size up for oversized fit]</span>
+        </div>
+        <a class="shop" href="https://scuffers.com/products/raw-blue-hoodie?variant=53880661442888">Shop Here →</a>
+      </article>
+
+      <article class="card">
+        <a class="img" href="https://artificialfever.com/products/artificial-intelligence-1?variant=47758291763368"><img src="images/aiHoodie.png" alt=""ARTIFICIAL INTELLIGENCE" Hoodie photo"></a>
+        <h3>Artificial Fever – "ARTIFICIAL INTELLIGENCE" Hoodie</h3>
+        <p class="meta">$80.00 (sale; regularly $100) • Available at Artificial Fever</p>
+        <div class="tags">
+          <span><b>Size:</b> Medium / Large</span>
+          <span><b>Color/Style:</b> [Color]</span>
+          <span><b>Fit Note:</b> [e.g., True to size / Size up for oversized fit]</span>
+        </div>
+        <a class="shop" href="https://artificialfever.com/products/artificial-intelligence-1?variant=47758291763368">Shop Here →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="fragrance">
+    <div class="section-head">
+      <div>
+        <h2>Fragrance</h2>
+        <p class="sub">Sweet (vanilla / caramel) and more grown-up scents.</p>
+      </div>
+      <a class="to-top" href="#top">↑ Back to top</a>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <a class="img" href="https://sandandfoghome.com/products/upper-east-side-50-ml-perfume-oil-dropper"><img src="images/sandfogUESbodyoil.png" alt="Upper East Side 50 ml Perfume Oil Dropper photo"></a>
+        <h3>Sand & Fog – Upper East Side 50 ml Perfume Oil Dropper</h3>
+        <p class="meta">$26.00 • Available at Sand & Fog</p>
+        <a class="shop" href="https://sandandfoghome.com/products/upper-east-side-50-ml-perfume-oil-dropper">Shop Here →</a>
+      </article>
+
+      <article class="card">
+        <a class="img" href="https://us.kayali.com/products/vanilla-28?variant=46993031594204"><img src="images/kayaliVanilla.png" alt="Vanilla | 28 photo"></a>
+        <h3>Kayali – Vanilla | 28</h3>
+        <p class="meta">$105.00 (50 ml) • Available at Kayali</p>
+        <a class="shop" href="https://us.kayali.com/products/vanilla-28?variant=46993031594204">Shop Here →</a>
+      </article>
+
+      <article class="card">
+        <a class="img" href="https://phlur.com/products/coffret-mini-perfume-duo"><img src="images/phlurMiniIcons.png" alt="Mini Icons Duo photo"></a>
+        <h3>Phlur – Mini Icons Duo</h3>
+        <p class="meta">$28.00 (sale; regularly $35.00) • Available at Phlur</p>
+        <a class="shop" href="https://phlur.com/products/coffret-mini-perfume-duo">Shop Here →</a>
+      </article>
+
+      <article class="card">
+        <a class="img" href="https://cecred.com/products/temple-oud-hair-perfume"><img src="images/cecredHairPerfume.png" alt="Temple Oud Hair Perfume photo"></a>
+        <h3>Cecred – Temple Oud Hair Perfume</h3>
+        <p class="meta">$54.00 • Available at Cecred</p>
+        <a class="shop" href="https://cecred.com/products/temple-oud-hair-perfume">Shop Here →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="skincare">
+    <div class="section-head">
+      <div>
+        <h2>Skincare &amp; Beauty Tech</h2>
+        <p class="sub">Skincare, makeup, and self-care devices.</p>
+      </div>
+      <a class="to-top" href="#top">↑ Back to top</a>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <a class="img" href="https://www.youthtothepeople.com/skincare/cleansers/superfood-cleanser/YTTP-10100.html"><img src="images/yttpCleansing.png" alt="Superfood Cleanser photo"></a>
+        <h3>Youth to the People – Superfood Cleanser</h3>
+        <p class="meta">$39.00 • Available at Youth to the People</p>
+        <a class="shop" href="https://www.youthtothepeople.com/skincare/cleansers/superfood-cleanser/YTTP-10100.html">Shop Here →</a>
+      </article>
+
+      <article class="card">
+        <a class="img" href="https://eadem.co/products/le-chouchou"><img src="images/eadem.png" alt="Le Chouchou photo"></a>
+        <h3>EADEM – Le Chouchou</h3>
+        <p class="comment">Butter Mochi</p>
+        <p class="meta">$24.00 • Available at EADEM</p>
+        <a class="shop" href="https://eadem.co/products/le-chouchou">Shop Here →</a>
+      </article>
+
+      <article class="card">
+        <a class="img" href="https://www.amazon.com/dp/B0H4RTZZ2S"><img src="images/sharkDepuffiFacialpro.png" alt="FacialPro Glow + DePuffi 2-in-1 Facial photo"></a>
+        <h3>Shark – FacialPro Glow + DePuffi 2-in-1 Facial</h3>
+        <p class="meta">$299.00 (sale; regularly $399.99) • Available at Amazon</p>
+        <a class="shop" href="https://www.amazon.com/dp/B0H4RTZZ2S">Shop Here →</a>
+      </article>
+
+      <article class="card">
+        <a class="img" href="https://www.amazon.com/dp/B0CZ8H7FGR"><img src="images/pritechCleansingBrush.png" alt="Facial Cleansing Brush photo"></a>
+        <h3>PRITECH – Facial Cleansing Brush</h3>
+        <p class="comment">No specific color</p>
+        <p class="meta">$9.99 (sale; regularly $12.99) • Available at Amazon</p>
+        <a class="shop" href="https://www.amazon.com/dp/B0CZ8H7FGR">Shop Here →</a>
+      </article>
+
+      <article class="card">
+        <a class="img" href="https://www.amazon.com/dp/B0FX7WH9DJ"><img src="images/zdeerGuaSha.png" alt="Gua Sha Massager photo"></a>
+        <h3>ZDEER – Gua Sha Massager</h3>
+        <p class="comment">Heated version if possible</p>
+        <p class="meta">$37.97 (sale; regularly $49.99) • Available at Amazon</p>
+        <a class="shop" href="https://www.amazon.com/dp/B0FX7WH9DJ">Shop Here →</a>
+      </article>
+
+      <article class="card">
+        <a class="img" href="https://www.amazon.com/dp/B0H5VYHB44"><img src="images/ladyspotShaver.png" alt="Electric Shaver photo"></a>
+        <h3>LADYSPOT – Electric Shaver</h3>
+        <p class="meta">$28.09 (sale; regularly $39.99) • Available at Amazon</p>
+        <a class="shop" href="https://www.amazon.com/dp/B0H5VYHB44">Shop Here →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="home">
+    <div class="section-head">
+      <div>
+        <h2>Home &amp; Everyday</h2>
+        <p class="sub">Cozy and everyday essentials.</p>
+      </div>
+      <a class="to-top" href="#top">↑ Back to top</a>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <a class="img" href="https://sandandfoghome.com/products/upper-east-side-10-oz-scented-candle"><img src="images/sandfogUESCandle.png" alt="Upper East Side 10 oz Scented Candle photo"></a>
+        <h3>Sand & Fog – Upper East Side 10 oz Scented Candle</h3>
+        <p class="meta">$17.00 • Available at Sand & Fog</p>
+        <a class="shop" href="https://sandandfoghome.com/products/upper-east-side-10-oz-scented-candle">Shop Here →</a>
+      </article>
+
+      <article class="card">
+        <a class="img" href="https://www.thehydrojug.com/products/spice-32oz-traveler"><img src="images/hydrojug.png" alt="Spice 32oz Traveler photo"></a>
+        <h3>HydroJug – Spice 32oz Traveler</h3>
+        <p class="meta">$32.00 (sale; regularly $39.99) • Available at HydroJug</p>
+        <a class="shop" href="https://www.thehydrojug.com/products/spice-32oz-traveler">Shop Here →</a>
+      </article>
+
+      <article class="card">
+        <a class="img" href="https://www.amazon.com/dp/B00ZKLLZAI"><img src="images/crestWhitening.png" alt="Brilliance Toothpaste Whitening System photo"></a>
+        <h3>Crest – Brilliance Toothpaste Whitening System</h3>
+        <p class="meta">$[00.00] • Available at Amazon</p>
+        <a class="shop" href="https://www.amazon.com/dp/B00ZKLLZAI">Shop Here →</a>
+      </article>
+
+      <article class="card">
+        <span class="pick">PICK ONE</span>
+        <a class="img" href="https://a.co/d/06ksaXHk"><img src="images/waterFlosser.png" alt="Water Flosser photo"></a>
+        <h3>Water Flosser</h3>
+        <p class="comment">Two different options for the same item – please buy ONE, not both</p>
+        <p class="meta">$[00.00] • Available at Amazon</p>
+        <a class="shop alt" href="https://a.co/d/06ksaXHk">Shop Option A →</a>
+        <a class="shop alt" href="https://a.co/d/03DK4tNT">Shop Option B →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <p class="thanks">Thank you for thinking of me! <a class="to-top" href="#top">↑ Back to top</a></p>
+
+</div>
+</body>
+</html>
